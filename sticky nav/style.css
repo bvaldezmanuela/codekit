@@ -1,0 +1,109 @@
+/* Default body style to center children (remove if necessary) */
+body {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+
+}
+.mock{
+	font-size: 18px;
+	color: aliceblue;
+	margin-top: 4em;
+	margin-bottom: 4em;
+	opacity: 0.3;
+}
+
+p{
+	max-width: 70ch;
+}
+
+header{
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+	
+	font-size: 38px;
+	width: 100%;
+	padding: 50px 24px 0px;
+	background-color: aquamarine;
+
+	animation: collapse ease both;
+	animation-timeline: scroll();
+	animation-range: 0px 250px;
+
+	box-sizing: border-box;
+}
+
+.fixed-conaitner{
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: 10;
+}
+
+svg{
+	path{
+		stroke-dasharray: 4900;
+		stroke-dashoffset: 4900;
+		animation: fill-line ease-in both;
+		animation-timeline: scroll();
+	}
+}
+
+.square{
+	width: 200px;
+	height: 200px;
+	background-color: red;
+	animation: move-right ease both ;
+	animation-timeline: view();
+	animation-range: contain;
+}
+
+.load{
+	height: 15px;
+	width: 0%;
+	background-color: blueviolet;
+	border-radius: 8px 0px 0px 8px;
+	animation: loader linear both;
+	animation-timeline: scroll();
+}
+
+@keyframes move-right{
+	0%{
+		transform: translateX(0) rotate(0deg);
+	}
+
+	100%{
+		transform: translateX(50vw) rotate(135deg);
+	}
+}
+
+@keyframes fill-line{
+	0%{
+		stroke-dashoffset: 4900;
+	}
+
+	100%{
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes collapse{
+
+	100%{
+		padding-top: 0px;
+		font-size: 18px;
+	}
+}
+
+@keyframes loader{
+	99%{
+		border-radius: 8px 0px 0px 8px;
+	}
+
+	100%{
+		width: 100%;
+		border-radius: 8px;
+	}
+}
